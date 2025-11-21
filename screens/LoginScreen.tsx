@@ -4,6 +4,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../App';
 import { auth } from "../database/firebaseConfig";
 import { signInWithEmailAndPassword } from "firebase/auth";
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Login'>;
 
@@ -21,9 +22,14 @@ export default function LoginScreen({ navigation }: Props) {
     setLoading(true);
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      console.log("Logged in:", userCredential.user);
+     console.log("User details:", userCredential.user.email);
+
       Alert.alert("Success", "Login successful!");
-      navigation.replace('Home');  // go to home after login
+setTimeout(() => {
+  console.log("Navigating to Home...");
+  navigation.replace('BottomTabs');
+}, 500);
+
     } catch (error: any) {
       console.error("Login error:", error.message);
       Alert.alert("Login Failed", error.message);
@@ -34,6 +40,13 @@ export default function LoginScreen({ navigation }: Props) {
 
   return (
     <View style={styles.container}>
+      {/* Back Button */}
+      <View style={styles.header}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
+          <Icon name="arrow-back" size={24} color="#b48a78" />
+        </TouchableOpacity>
+      </View>
+
       <Image
         source={{ uri: 'https://via.placeholder.com/150x150.png?text=LOGO' }}
         style={{ width: 120, height: 120, marginBottom: 20 }}
@@ -74,4 +87,13 @@ const styles = StyleSheet.create({
   input: { width: '80%', borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 10, marginBottom: 10 },
   button: { width: '80%', backgroundColor: '#b48a78', padding: 12, borderRadius: 8, marginTop: 10 },
   buttonText: { color: '#fff', textAlign: 'center', fontWeight: 'bold' },
+  header: {
+    position: 'absolute',
+    top: 50,
+    left: 20,
+    zIndex: 1,
+  },
+  backButton: {
+    padding: 10,
+  },
 });

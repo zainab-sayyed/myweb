@@ -21,10 +21,13 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.saniyaa.myweb"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    
+    "owner": "saniyaa"
   }
 }

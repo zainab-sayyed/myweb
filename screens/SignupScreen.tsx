@@ -5,6 +5,7 @@ import { RootStackParamList } from '../App';
 import { auth, db } from "../database/firebaseConfig";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { setDoc, doc } from "firebase/firestore";
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Signup'>;
 
@@ -29,7 +30,7 @@ export default function SignupScreen({ navigation }: Props) {
       });
 
       Alert.alert("Success", "Account created!");
-      navigation.replace("Home");
+      navigation.replace("BottomTabs");
     } catch (error: any) {
       console.error("Signup error:", error.message);
       Alert.alert("Signup Failed", error.message);
@@ -38,6 +39,13 @@ export default function SignupScreen({ navigation }: Props) {
 
   return (
     <View style={styles.container}>
+      {/* Back Button */}
+      <View style={styles.header}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
+          <Icon name="arrow-back" size={24} color="#b48a78" />
+        </TouchableOpacity>
+      </View>
+
       <Text style={styles.title}>Create Account</Text>
       <TextInput
         placeholder="Email"
@@ -70,4 +78,13 @@ const styles = StyleSheet.create({
   input: { width: '80%', borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 10, marginBottom: 10 },
   button: { width: '80%', backgroundColor: '#b48a78', padding: 12, borderRadius: 8, marginTop: 10 },
   buttonText: { color: '#fff', textAlign: 'center', fontWeight: 'bold' },
+  header: {
+    position: 'absolute',
+    top: 50,
+    left: 20,
+    zIndex: 1,
+  },
+  backButton: {
+    padding: 10,
+  },
 });

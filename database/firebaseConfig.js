@@ -1,3 +1,4 @@
+// database/firebaseConfig.ts
 import { initializeApp } from "firebase/app";
 import {
   initializeAuth,
@@ -12,14 +13,13 @@ const firebaseConfig = {
   apiKey: "AIzaSyCXRDY6m8KT6dzi44xUvdNz56pY8NuPLPg",
   authDomain: "my-web-f7278.firebaseapp.com",
   projectId: "my-web-f7278",
-  storageBucket: "my-web-f7278.firebasestorage.app",
+  storageBucket: "my-web-f7278.appspot.com",
   messagingSenderId: "645977011603",
   appId: "1:645977011603:web:a017baecb115e730e22466",
 };
 
 const app = initializeApp(firebaseConfig);
 
-// Auth
 const auth =
   Platform.OS === "web"
     ? getAuth(app)
@@ -27,7 +27,6 @@ const auth =
         persistence: getReactNativePersistence(AsyncStorage),
       });
 
-// Firestore
 const db = getFirestore(app);
 
 export { app, auth, db };
